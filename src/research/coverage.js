@@ -1,4 +1,4 @@
-import { isAbsolute, normalize } from 'node:path';
+import { isAbsolute } from 'node:path';
 
 const coverageStatuses = ['NOT_REVIEWED', 'PARTIAL', 'REVIEWED_NO_MATCH', 'MATCH_FOUND', 'ACCESS_RESTRICTED', 'UNREADABLE'];
 
@@ -9,7 +9,12 @@ export function createCoverageRecord(input) {
   if (input.status === 'REVIEWED_NO_MATCH' && (!input.reviewedBy?.trim() || !input.reviewNote?.trim() || !input.framesReviewed?.length)) {
     throw new Error('REVIEWED_NO_MATCH requires a reviewer, reviewed frames, and a scope note');
   }
-  if (input.sourcePath && (isAbsolute(input.sourcePath) || normalize(input.sourcePath).split(/[\\/]/).includes('..'))) throw new Error('Coverage sourcePath must remain relative');
+  if (input.sourcePath) {
+    const portable = input.sourcePath.replaceAll('\\', '/');
+    if (isAbsolute(input.sourcePath) || /^[A-Za-z]:\//u.test(input.sourcePath) || portable.startsWith('//') || portable.split('/').includes('..')) {
+      throw new Error('Coverage sourcePath must remain relative');
+    }
+  }
   return {
     scope: input.scope.trim(), source: input.source.trim(), sourcePath: input.sourcePath ?? '',
     yearFrom: input.yearFrom ?? null, yearTo: input.yearTo ?? null,
