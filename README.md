@@ -41,7 +41,6 @@ See [Reuse Audit](docs/Reuse_Audit.md), [Architecture](docs/Architecture.md), [O
 git clone https://github.com/iggavrilov/Archive-Document-Research-Toolkit.git
 cd Archive-Document-Research-Toolkit
 npm ci
-Copy-Item .env.example .env
 ```
 
 Use `.env.example` as a reference, but set these values in your shell environment; the toolkit does not load `.env` files automatically. Set `TESSDATA_DIR` to a directory containing the requested `*.traineddata` files. Set `OLLAMA_BASE_URL` and `OLLAMA_MODEL` only if you use local Vision. Keep model weights and OCR data outside this repository.
