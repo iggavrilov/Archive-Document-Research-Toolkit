@@ -1,0 +1,19 @@
+{
+  "name": "archive-document-research-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first tools for archival document inventory, integrity, image preparation, OCR and evidence tracking.",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/check-syntax.mjs",
+    "privacy:check": "node scripts/privacy-audit.mjs",
+    "licenses:check": "node scripts/license-audit.mjs",
+    "tool": "node scripts/archive-toolkit.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6",
+    "tesseract.js": "6.0.1"
+  }
+}

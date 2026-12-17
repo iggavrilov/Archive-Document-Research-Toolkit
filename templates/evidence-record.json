@@ -1,0 +1,12 @@
+{
+  "id": "evidence-001",
+  "file": "relative/path/to/source-image.jpg",
+  "page": null,
+  "claim": "Transcribe a short, directly observable statement",
+  "verbatim": null,
+  "interpretation": null,
+  "sourceCitation": null,
+  "reviewer": null,
+  "status": "UNREVIEWED",
+  "notes": "Use synthetic or authorized local data only."
+}
